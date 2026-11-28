@@ -88,3 +88,12 @@ these secrets in the `copilot` environment: `TF_STATE_BUCKET`,
 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and optionally `AWS_REGION`. The
 IAM user needs access to the state bucket and permission to manage ECR, ECS,
 ELB, EC2 security groups, CloudWatch Logs and IAM roles.
+
+To destroy the deployment, first make [destroy.yml](.github/workflows/destroy.yml)
+available on the default branch (GitHub requires this for manual workflows).
+Then run **Destroy AWS infrastructure** from the Actions tab, select the
+`destroy` branch, and enter `destroy` as confirmation. The workflow uses the
+same environment secrets and Terraform state as deployment and runs
+`terraform destroy` automatically. This removes the managed resources,
+including ECR images and CloudWatch logs; the existing state bucket remains.
+Pushes to the `destroy` branch do not trigger destruction.
